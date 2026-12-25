@@ -103,6 +103,15 @@ function getRandomElement(array) {
     return array.sort(() => Math.random() - 0.5)[0];
 }
 
+function redirectToLoginPage() {
+    if (location.hostname === "localhost") {
+        window.location = "http://localhost:63342/login-page/index.html";
+    } else {
+        window.location = "https://bread-005.github.io/login-page/index.html";
+    }
+}
+
 const loginStorage = JSON.parse(localStorage.getItem("login-page"));
 
-export {endGame, createPopup, addToLogs, API_URL, storage, saveLocalStorage, getRandomElement, loginStorage};
+export {endGame, createPopup, addToLogs, API_URL, storage, saveLocalStorage, getRandomElement, loginStorage,
+    redirectToLoginPage};

@@ -1,5 +1,5 @@
 import {startGame} from "./roleSelection.js";
-import {API_URL, loginStorage, saveLocalStorage, storage} from "./shortcuts.js";
+import {API_URL, loginStorage, redirectToLoginPage, saveLocalStorage, storage} from "./shortcuts.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     saveLocalStorage();
 
     if (!localStorage.getItem("login-page") || !loginStorage.name || !loginStorage.token) {
-        window.location = "https://bread-005.github.io/login-page/index.html";
+        redirectToLoginPage();
         return;
     }
 
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }).then(res => res.json());
 
     if (!session.isValid) {
-        window.location = "https://bread-005.github.io/login-page/index.html";
+        redirectToLoginPage();
         return;
     }
 
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     function setupUserName() {
         document.getElementById("username-div").textContent = "Name: " + loginStorage.name;
         document.getElementById("logout-button").addEventListener("click", () => {
-            window.location = "https://bread-005.github.io/login-page/index.html";
+            redirectToLoginPage();
         });
     }
 

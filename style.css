@@ -62,14 +62,16 @@ input[type="checkbox"] {
 
         .config {
             background-color: orange;
-            margin-bottom: 20px;
             padding: 10px 0;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
+            justify-content: center;
             align-items: center;
+            gap: 8px;
             width: 100%;
 
             input {
+                width: 40px;
                 height: 20px;
             }
         }
@@ -80,23 +82,32 @@ input[type="checkbox"] {
             justify-content: center;
             align-items: center;
             background-color: lightblue;
-            margin: 20px 0;
+            flex: 1;
+            min-height: 0;
             width: 100%;
             padding-top: 10px;
+            box-sizing: border-box;
 
             #role-selection-dropdown {
                 display: flex;
                 flex-direction: column;
                 padding: 10px;
-                overflow-y: visible;
+                align-self: stretch;
+                box-sizing: border-box;
+                overflow-y: auto;
                 overflow-x: hidden;
-                height: 150px;
+                flex: 1;
+                min-height: 0;
             }
         }
 
         button {
             scale: 1.2;
             background: lightgreen;
+        }
+
+        #start-game-button {
+            margin: 20px 0;
         }
     }
 

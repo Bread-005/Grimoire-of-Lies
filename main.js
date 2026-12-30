@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     setupUserName();
     setupRoleSelection();
+    setupTooltips();
     createGrimoire();
     setupPlayerCountSelection();
     document.getElementById("start-game-button").addEventListener("click", startGame);

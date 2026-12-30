@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function setupUserName() {
         document.getElementById("username-div").textContent = "Name: " + loginStorage.name;
-        document.getElementById("logout-button").addEventListener("click", () => {
+        document.getElementById("switch-project-button").addEventListener("click", () => {
             redirectToLoginPage();
         });
     }

@@ -44,9 +44,20 @@ input[type="checkbox"] {
         align-items: center;
 
         .login-things {
+            position: fixed;
+            top: 10px;
+            right: 20px;
             display: flex;
             flex-direction: column;
-            margin-bottom: 10px;
+            align-items: flex-end;
+
+            #switch-project-button {
+                background: lightskyblue;
+            }
+
+            #switch-project-button:hover {
+                background: orange;
+            }
         }
 
         .config {

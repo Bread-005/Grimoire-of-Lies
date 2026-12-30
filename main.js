@@ -1,5 +1,6 @@
 import {startGame} from "./roleSelection.js";
 import {API_URL, loginStorage, redirectToLoginPage, saveLocalStorage, storage} from "./shortcuts.js";
+import {setupTooltips} from "./tooltip.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -125,6 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             input.id = role.name + "-role-selection-input";
             input.type = "checkbox";
             input.checked = storage.selectedRoles.map(role1 => role1.name).includes(role.name);
+            label.dataset.ability = role.ability;
             label.append(input);
             label.append(role.name);
             select.append(label);

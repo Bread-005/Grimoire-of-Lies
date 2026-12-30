@@ -233,3 +233,25 @@ input[type="checkbox"] {
         justify-content: center;
     }
 }
+.role-tooltip {
+    position: fixed;
+    visibility: hidden;
+    max-width: 250px;
+    padding: 8px 12px;
+    background: #222;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: 100000;
+}
+
+.disclaimer {
+    position: fixed;
+    right: 20px;
+    bottom: 10px;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #222;
+}

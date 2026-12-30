@@ -12,7 +12,7 @@ Plain client-side JS, no build step, no framework, no package.json. `index.html`
 
 There is no build/test/lint tooling. Open `index.html` via a local static server (e.g. the JetBrains built-in server referenced in `main.js`, or any `python -m http.server`/`live-server`). It depends on:
 - `login-page` app running at `http://localhost:63342/login-page/index.html` for auth (redirects there if `login-page` localStorage is missing).
-- A remote backend at `https://hobby-projects-api.onrender.com` (`API_URL` in `shortcuts.js`) for user auth/lookup and for posting completed-game stats to `/grimoire-of-lies/games/create`.
+- A remote backend at `https://hobby-projects-api.onrender.com` (`API_URL` in `shortcuts.js`) for posting completed-game stats to `/grimoire-of-lies/games/create`.
 - Character icons fetched from the `icons/` folder of the `Bread-005/Clocktower-Homebrew-Collection` GitHub repo via `raw.githubusercontent.com`.
 
 There are no automated tests.
@@ -20,7 +20,7 @@ There are no automated tests.
 ## Architecture
 
 ### Core files
-- `main.js` — app entry point (`DOMContentLoaded`). Bootstraps `localStorage["grimoire-of-lies"]` state, handles login/user verification against the remote API, renders the circular seating UI (`#grimoire`), and wires up player-count and role-selection controls.
+- `main.js` — app entry point (`DOMContentLoaded`). Bootstraps `localStorage["grimoire-of-lies"]` state, checks that a login name exists, renders the circular seating UI (`#grimoire`), and wires up player-count and role-selection controls.
 - `roleSelection.js` — the game engine. Holds the in-memory `players` array (the single source of truth during a game) and drives the whole game loop:
   - `startGame()` — validates the selected role set against `characterTypeDistribution` (townsfolk/outsider/minion/demon counts per player count), then calls `setupPlayers()` and `startNight()`.
   - `setupPlayers()` — randomly assigns real roles and each player's public "bluff" (the role shown to other players/claimed identity).
@@ -40,7 +40,7 @@ Player objects (defined in `setupPlayers()`) carry ad-hoc fields added by indivi
 - `characterTypeDistribution` in `roleSelection.js` — the official BOTC townsfolk/outsider/minion/demon split per player count (indexed by player count 0–21).
 
 ### State persistence
-All game state lives in `localStorage["grimoire-of-lies"]` (`storage` object: `playerCount`, `night`, `startTime`, `selectedRoles`) and `localStorage["login-page"]` (`loginStorage`: `name`, `token`). The in-memory `players` array in `roleSelection.js` is *not* persisted — a page reload loses per-player role/state (only the selected-roles config and night counter survive via `storage`).
+All game state lives in `localStorage["grimoire-of-lies"]` (`storage` object: `playerCount`, `night`, `startTime`, `selectedRoles`) and `localStorage["login-page"]` (`loginStorage`: `name`; a `token` may exist but is not used). The in-memory `players` array in `roleSelection.js` is *not* persisted — a page reload loses per-player role/state (only the selected-roles config and night counter survive via `storage`).
 
 ### Auth
-`main.js` no longer compares a password hash out of `localStorage` against `/users` itself. It sends `loginStorage.token` to `POST /session/verify` on the backend and trusts that server-side answer (`{isValid, name}`) — editing `localStorage` in DevTools can no longer forge a valid session, since validity is decided server-side. The logout button (`#logout-button`, wired in `setupUserName()`) calls `POST /session/delete` with the current token before redirecting back to `login-page`.
+`main.js` only checks that `localStorage["login-page"]` exists and has a `name`. Otherwise it redirects to `login-page`. There is no server-side session check, so the name can be edited in DevTools. This is intended. The "Switch Project" button (`#switch-project-button`, wired in `setupUserName()`) only redirects back to `login-page` via `redirectToLoginPage()`.

@@ -1,6 +1,6 @@
 import {startGame} from "./roleSelection.js";
-import {API_URL, loginStorage, redirectToLoginPage, saveLocalStorage, storage} from "./shortcuts.js";
 import {setupTooltips} from "./tooltip.js";
+import {loginStorage, redirectToLoginPage, saveLocalStorage, storage} from "./shortcuts.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -26,26 +26,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     storage.night = 0;
     saveLocalStorage();
 
-    if (!localStorage.getItem("login-page") || !loginStorage.name || !loginStorage.token) {
+    if (!localStorage.getItem("login-page") || !loginStorage.name) {
         redirectToLoginPage();
         return;
     }
-
-    const session = await fetch(API_URL + "/session/verify", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({token: loginStorage.token})
-    }).then(res => res.json());
-
-    if (!session.isValid) {
-        redirectToLoginPage();
-        return;
-    }
-
-    await fetch(API_URL + '/users/update/' + loginStorage.name, {
-        method: "PUT",
-        headers: {'Content-Type': 'application/json'}
-    });
 
     setupUserName();
     setupRoleSelection();
